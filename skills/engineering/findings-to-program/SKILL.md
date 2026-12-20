@@ -11,7 +11,10 @@ one synthesized findings list, a worth-fixing triage, and issues only for what s
 Input: the source program's parent issue, which carries the adversarial review prompt, and
 any review report already in this conversation or posted on that parent. Mechanics and
 prompt contract are those of `/plan-to-program` — read that skill now and follow it; the
-deltas below govern where the two differ. This command may launch the review legs in
+deltas below govern where the two differ. Its step 3 (plan review) is skipped here: these
+findings already come from two reviews and are checked against shipped code — unless a fix
+introduces a new mechanism rather than repairing one, in which case run step 3 on the fix
+plan before step 5's gate. This command may launch the review legs in
 step 1. It never launches an implementation session, and it ends when the dispositions,
 issues and prompts are published.
 
@@ -94,7 +97,7 @@ ruled on.
 
 Read the implementation/review prompt pair on the source parent and carry over its proven
 structure, updated to this program's scope. Both follow the contract in `/plan-to-program`
-step 4, with these additions to the review prompt:
+step 5, with these additions to the review prompt:
 
 - It verifies the **cumulative surface** — the original program's goal end-to-end with all
   fixes applied, not the fix-diffs alone.
@@ -108,12 +111,12 @@ fix is critical enough that the owner asks for one.
 
 ### 7. Recommend a model
 
-Per `/plan-to-program` step 5: a non-binding model line on each child (or on the
+Per `/plan-to-program` step 6: a non-binding model line on each child (or on the
 standalone issue) and above the review prompt. Do not copy the source program's lines —
 the fixes are different work. A fix program whose source review found a fatal or major
 defect gets the strongest tier for its review.
 
 ### 8. Deliver
 
-Per `/plan-to-program` step 6: the prompts as one comment on the new parent (or on the
+Per `/plan-to-program` step 7: the prompts as one comment on the new parent (or on the
 standalone issue), printed in chat with a link, beside the final disposition table.

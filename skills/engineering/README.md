@@ -19,9 +19,9 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 
 Model- or user-reachable (rich trigger phrasing so the model can reach for them).
 
-- **[plan-to-program](./plan-to-program/SKILL.md)** — Turn a concluded plan discussion into a full issue-tracker program: parent spec, ratified decision register, blocked child tickets, and the implementation + adversarial-review prompts posted on the parent.
+- **[plan-to-program](./plan-to-program/SKILL.md)** — Turn a concluded plan discussion into a full issue-tracker program: parent spec, ratified decision register, a two-family adversarial review of the plan before any ticket exists, blocked child tickets, and the implementation + adversarial-review prompts posted on the parent.
 - **[findings-to-program](./findings-to-program/SKILL.md)** — Run a shipped program's adversarial review on two model families, synthesize one findings list, and publish issues only for the findings worth fixing — following the plan-to-program contract.
-- **[adversarial-review](./adversarial-review/SKILL.md)** — Run a shipped program's adversarial review prompt headless on Claude and GPT, each in a throwaway clone, and collect one findings report from each.
+- **[adversarial-review](./adversarial-review/SKILL.md)** — Run a shipped program's adversarial review prompt — or a plan's, before its tickets exist — headless on Claude and GPT, each in a throwaway clone, and collect one findings report from each.
 - **[implement](./implement/SKILL.md)** — Build the work described by a spec or set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
 - **[prototype](./prototype/SKILL.md)** — Build a throwaway prototype to answer a design question: a runnable terminal app for state/logic, or several toggleable UI variations.
 

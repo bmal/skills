@@ -1,6 +1,6 @@
 ---
 name: adversarial-review
-description: Run a shipped program's adversarial review prompt headless on two model families (Claude and GPT) and collect one findings report from each. Use when the user wants a finished program reviewed, asks to run the adversarial review on a parent issue, or when another skill needs the two review reports.
+description: Run a shipped program's adversarial review prompt — or a plan's review prompt before its tickets exist — headless on two model families (Claude and GPT) and collect one findings report from each. Use when the user wants a finished program or a plan reviewed, asks to run the adversarial review on a parent issue, or when another skill needs the two review reports.
 ---
 
 # /adversarial-review
@@ -17,6 +17,11 @@ Turning the reports into work is `/findings-to-program`.
 Identify the parent issue. The review prompt is the fenced block under the parent's
 "Adversarial review prompt" heading (`/plan-to-program` puts it there). Every child must
 be closed; a program reviewed half-shipped produces findings about missing work.
+
+**Plan review.** `/plan-to-program` step 3 also uses this skill, on a plan whose parent
+exists but whose children do not yet. Its prompt is a file, passed with `--prompt-file`;
+with no children the closed-children check passes. The caller merges and acts on the two
+reports — this skill still only runs the legs and reports.
 
 ### 2. Choose the Claude model
 

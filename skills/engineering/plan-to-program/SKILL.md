@@ -1,18 +1,19 @@
 ---
 name: plan-to-program
-description: Turn a concluded plan discussion into an issue-tracker program — parent spec, ratified decision register, blocked child tickets, plus implementation and adversarial-review prompts posted on the parent. Use when the user wants a settled plan turned into issues, a program, or a set of blocked tickets ready for agents to pick up.
+description: Turn a concluded plan discussion into an issue-tracker program — parent spec, ratified decision register, a two-family adversarial review of the plan before any ticket exists, blocked child tickets, plus implementation and adversarial-review prompts posted on the parent. Use when the user wants a settled plan turned into issues, a program, or a set of blocked tickets ready for agents to pick up.
 ---
 
 # /plan-to-program
 
 Turn the plan agreed in this conversation into a GitHub issue program — parent spec,
-ratified decision register, blocked child tickets — plus an implementation prompt and an
-adversarial review prompt posted on the parent.
+ratified decision register, a plan review on two model families, blocked child tickets —
+plus an implementation prompt and an adversarial review prompt posted on the parent.
 
 Input: the current conversation (a concluded plan discussion). Tracker: GitHub via `gh`;
 triage label `ready-for-agent`. Do not re-open decisions the conversation already settled.
-This command ends when the issues and prompts are published — never launch an
-implementation or review session yourself.
+This command ends when the issues and prompts are published. The plan review legs of
+step 3 are the only sessions it launches — never an implementation session or the
+program's final adversarial review.
 
 ## Instructions
 
@@ -35,7 +36,56 @@ Append the ratified decisions to the parent body as a lettered register (`D1`, `
 pick the next unused letter series if prior programs already used `D`). Implementation
 sessions implement to the register and never re-litigate it.
 
-### 3. Child tickets — the one human gate
+### 3. Plan review — before any child exists
+
+A plan is cheapest to fix before it becomes tickets. Review the published spec and register
+adversarially on two model families (Claude and GPT), then refine them.
+
+**The plan review prompt.** Write one, dedicated to this plan and standalone (≤600 words,
+same contract as step 5's prompts). It names the goal, quotes the register, and asks the
+reviewer to:
+
+- List the **premises** the plan rests on — facts about the code, the data, a tool, a
+  model's ability, a cost — and check each one cheaply against the repo (read the code,
+  run a command, a quick reproduction) instead of trusting the spec. A premise a child
+  builds on that nobody has verified is at least `major`.
+- For each premise only a measurement can settle, say whether the plan proves it before
+  building on it, and propose the cheapest test that would: staged, cheapest first, with
+  the bar and the stop rule written down before anything runs, escalating to a costlier
+  test only when the cheaper one leaves the question open.
+- Run a **pre-mortem**: the program shipped and missed its goal — name the likeliest ways.
+- Check the register: decisions that contradict each other or the repo's canon (ADRs,
+  agent rules), and decisions the spec leaves open without saying so.
+- Check the shape: work the goal needs that no part of the plan covers, and any part too
+  big for one fresh session.
+- Report findings, not fixes, ranked `fatal | major | minor | watch`, each with its
+  evidence and the realistic situation in which it would bite. "Sound as written" is a
+  valid verdict — do not manufacture findings.
+
+**Run it** with the `adversarial-review` skill (read it now): its script with
+`--parent <parent> --prompt-file <file> --post`, both legs, each in a throwaway clone. Pick
+the Claude leg's model by step 6's review rule. If a leg cannot run, say so and ask the
+owner whether to go on with one — never stand in for it with a second run of the same
+family.
+
+**Refine.** Merge the two reports into one list — one row per distinct defect, with the leg
+that raised it — and check every row against the repo yourself. A row you cannot confirm
+is marked **not reproduced**, with what you tried, and goes no further. Give each confirmed
+row one disposition:
+
+- **amend** — change the spec. An unproven premise becomes a first child: the cheapest
+  staged measurement, with its stop rule, that blocks every child building on it. A
+  missing piece becomes part of the plan.
+- **ask** — it touches a ratified decision or opens a broad one: put it to the owner with
+  options and a recommendation, and amend the register in place on their answer.
+- **reject** — say why.
+
+Every reproduced `fatal` or `major` is **amend** or **ask**. Edit the parent body, then
+append a `## Plan review` section: the legs and their models, the disposition table, and
+what changed. The owner may waive this step for a small, low-stakes plan; record the
+waiver in that section instead.
+
+### 4. Child tickets — the one human gate
 
 Run the `to-tickets` skill against the spec: vertical tracer-bullet children with explicit
 blocking edges. Size each child so a fresh implementation session — child body + register +
@@ -45,11 +95,16 @@ sprawl, and bundle trivial related items rather than minting micro-issues. The s
 breakdown quiz is the only human gate: wait for owner approval, then publish the children
 under the parent with native blocking relationships and `ready-for-agent`.
 
-### 4. Author the two prompts
+### 5. Author the two prompts
 
 Write both prompts against `docs/references/prompting-and-context-guide.md`: standalone
 fresh-session briefs (HO-8), tiered context loading (CE-3/CE-4), explicit success criteria
 and stopping rules (PR-1), an escape hatch (PR-8). Target ≤800 words each.
+
+A design or measurement child — the premise tests from step 3 among them — gets a
+dedicated prompt of its own, posted as a comment on that child; say in the implementation
+prompt which children carry one, so a generic implementation session never tries to ship
+code for them.
 
 **Implementation prompt** — verbatim-runnable, one child per fresh session:
 
@@ -98,7 +153,7 @@ and stopping rules (PR-1), an escape hatch (PR-8). Target ≤800 words each.
 - Ends with what was verified by running it, what was only read, what could not be
   checked and why, and an explicit verdict against the program goal.
 
-### 5. Recommend a model
+### 6. Recommend a model
 
 A recommendation, never binding, with a one-line reason each time:
 
@@ -116,8 +171,8 @@ A recommendation, never binding, with a one-line reason each time:
 This is a guess made before any code exists. `/adversarial-review` re-checks it against the
 shipped diff, so do not treat it as settled.
 
-### 6. Deliver
+### 7. Deliver
 
 Post both prompts as one comment on the parent issue, then print them in chat with a link
-to the parent. Done when: parent + register + approved children are published, each child
-carries its model line, and the prompts are posted and printed.
+to the parent. Done when: parent + register + the plan review section + approved children are
+published, each child carries its model line, and the prompts are posted and printed.

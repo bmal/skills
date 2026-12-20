@@ -189,9 +189,9 @@ Skills I use daily for code work.
 
 **Model-invoked**
 
-- **[plan-to-program](./skills/engineering/plan-to-program/SKILL.md)** — Turn a concluded plan discussion into a full issue-tracker program: parent spec, ratified decision register, blocked child tickets, and the implementation + adversarial-review prompts posted on the parent.
+- **[plan-to-program](./skills/engineering/plan-to-program/SKILL.md)** — Turn a concluded plan discussion into a full issue-tracker program: parent spec, ratified decision register, a two-family adversarial review of the plan before any ticket exists, blocked child tickets, and the implementation + adversarial-review prompts posted on the parent.
 - **[findings-to-program](./skills/engineering/findings-to-program/SKILL.md)** — Run a shipped program's adversarial review on two model families, synthesize one findings list, and publish issues only for the findings worth fixing — following the plan-to-program contract.
-- **[adversarial-review](./skills/engineering/adversarial-review/SKILL.md)** — Run a shipped program's adversarial review prompt headless on Claude and GPT, each in a throwaway clone, and collect one findings report from each.
+- **[adversarial-review](./skills/engineering/adversarial-review/SKILL.md)** — Run a shipped program's adversarial review prompt — or a plan's, before its tickets exist — headless on Claude and GPT, each in a throwaway clone, and collect one findings report from each.
 - **[implement](./skills/engineering/implement/SKILL.md)** — Build the work described by a spec or set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
 - **[prototype](./skills/engineering/prototype/SKILL.md)** — Build a throwaway prototype to answer a design question — a runnable terminal app for state/logic questions, or several radically different UI variations toggleable from one route.
 - **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)** — Disciplined diagnosis loop for hard bugs and performance regressions: reproduce → minimise → hypothesise → instrument → fix → regression-test.
