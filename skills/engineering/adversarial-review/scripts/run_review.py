@@ -157,7 +157,7 @@ def run_leg(leg: str, model: str | None, prompt: str, workdir: Path, out: Path,
     try:
         if leg == "gpt":
             env = {**os.environ, "OPENCODE_CONFIG_CONTENT": json.dumps(GPT_AGENT_CONFIG)}
-            proc = run([*argv, prompt], cwd=workdir, timeout=timeout, env=env)
+            proc = run(argv, input=prompt, cwd=workdir, timeout=timeout, env=env)
         else:
             proc = run(argv, input=prompt, cwd=workdir, timeout=timeout)
     except subprocess.TimeoutExpired:
